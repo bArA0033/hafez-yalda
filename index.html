@@ -72,6 +72,41 @@ h1{margin:0;color:var(--gold2);font-size:clamp(2rem,5vw,3.2rem);font-weight:800;
  .corner{font-size:22px}.corner.left{left:22px}.corner.right{right:22px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+ 
+/* Mobile fortune card positioning fix */
+@media (max-width: 700px) {
+  .stage.revealed {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 0 30px;
+  }
+
+  .stage.revealed .fortune {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 20px auto;
+    width: 90%;
+    max-height: none;
+    overflow: visible;
+    animation: mobileCardReveal 0.7s ease forwards;
+  }
+
+  @keyframes mobileCardReveal {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
 </style>
 </head>
 <body>
