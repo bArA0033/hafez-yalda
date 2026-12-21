@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#26070e">
+<title>فال حافظ شب یلدا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--wine:#26070e;--wine2:#3b0b17;--ruby:#9e1028;--gold:#e7bd70;--gold2:#f8dfa6;--paper:#f5e4bd;--ink:#4b1c16}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--wine)}
+body{margin:0;min-height:100vh;color:#fff1d6;font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden;background:radial-gradient(ellipse at 50% 42%,#691626 0%,#3a0b17 42%,#1c050b 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 34px,#d69a4d 35px 36px,transparent 37px 70px);mask-image:linear-gradient(90deg,#000,transparent 24%,transparent 76%,#000)}
+body:after{content:"";position:fixed;inset:12px;border:1px solid #bd874b70;pointer-events:none;border-radius:8px}
+.page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:42px 20px 26px;text-align:center}
+.corner{position:fixed;top:24px;color:#d7a45d;font-size:30px;opacity:.75}.corner.left{left:32px}.corner.right{right:32px}
+h1{margin:0;color:var(--gold2);font-size:clamp(2rem,5vw,3.2rem);font-weight:800;text-shadow:0 3px 18px #e0a54a55}
+.subtitle{color:#e9c88e;margin:10px 0 0;font-size:clamp(.95rem,2.5vw,1.15rem)}
+.rule{width:min(460px,80%);height:1px;background:linear-gradient(90deg,transparent,#d49b53,transparent);margin:18px auto 0}
+.stage{width:min(1080px,100%);min-height:590px;display:grid;place-items:center;position:relative;flex:1;isolation:isolate}
+.fruit-shell{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.fruit-button{position:relative;border:0;background:transparent;padding:0;width:min(370px,67vw);aspect-ratio:1;cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 18px 25px #080105aa);transition:transform .3s;z-index:3;pointer-events:auto}
+.fruit-button:hover{transform:scale(1.025) translateY(-3px)}
+.fruit-button:focus-visible{outline:2px solid var(--gold2);outline-offset:12px;border-radius:50%}
+.fruit-art{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 8px 15px #12020799)}
+.fruit-art img{width:100%;height:100%;object-fit:contain;display:block}
+.crack{position:absolute;left:49%;top:12%;width:3px;height:39%;background:linear-gradient(180deg,#ffe5a5,#8d281f 30%,#ffe0a0 65%,#6f171c);transform:rotate(8deg);filter:drop-shadow(0 0 4px #ffca6b);opacity:.95;clip-path:polygon(35% 0,100% 14%,48% 28%,100% 43%,28% 58%,75% 72%,0 86%,42% 100%,0 100%,30% 84%,0 70%,35% 56%,0 42%,43% 26%,0 12%)}
+.crack:after{content:"";position:absolute;inset:0 0 0 -5px;width:9px;background:#27070d;opacity:.42;filter:blur(3px)}
+.fruit-glow{position:absolute;inset:16%;border-radius:50%;background:#eaa13a24;filter:blur(48px);z-index:-1}
+.prompt{color:#eacb98;margin:4px 0 0;font-size:.95rem;position:relative;z-index:4}
+.seeds{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.seed{position:absolute;width:var(--s,10px);height:var(--s,10px);border-radius:55% 45% 58% 42%;background:radial-gradient(circle at 32% 25%,#ffb3a0 0 8%,#e93b4d 24%,#a90e2b 72%,#5b071b 100%);box-shadow:0 0 10px #ed345344;opacity:.85;animation:drift var(--dur,9s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
+.seed:after{content:"";position:absolute;inset:2px 3px auto auto;width:3px;height:3px;border-radius:50%;background:#ffe0c1;opacity:.7}
+@keyframes drift{0%{transform:translate3d(0,12px,0) rotate(0deg)}50%{transform:translate3d(var(--dx,20px),-18px,0) rotate(100deg)}100%{transform:translate3d(calc(var(--dx,20px)*-1),20px,0) rotate(210deg)}}
+.fruit-half{position:absolute;left:50%;top:50%;width:min(900px,94vw);height:min(600px,64vw);object-fit:contain;transform:translate(-50%,-50%) scale(.86);opacity:0;z-index:2;filter:drop-shadow(0 18px 20px #080105aa);pointer-events:none}
+
+
+.fortune{display:none;width:min(650px,62vw);max-height:none;overflow:visible;position:absolute;left:50%;top:50%;transform:translate(-50%,-45%) scale(.9);padding:30px clamp(24px,3vw,42px);color:var(--ink);background:linear-gradient(135deg,#f9ebcb,#ecd19b);border:2px solid #bd874b;outline:1px solid #f4d99e;outline-offset:5px;box-shadow:0 20px 70px #0009;border-radius:4px;z-index:5;opacity:0}
+.fortune:before,.fortune:after{content:"✥";position:absolute;color:#9d612e;font-size:22px}.fortune:before{top:7px;right:12px}.fortune:after{bottom:7px;left:12px}
+.fortune h2{margin:0 0 10px;color:#7c241e;font-size:1.35rem}
+.poem{white-space:pre-line;line-height:2.05;font-size:clamp(1rem,1.8vw,1.15rem);color:#3c2118}
+.ornament{color:#9d6a35;margin:10px 0;letter-spacing:8px}
+.tabir-title{font-weight:800;color:#7c241e;font-size:1rem;margin-bottom:5px}
+.tabir{line-height:1.95;margin:0 auto;max-width:590px;font-size:1rem}
+.actions{display:flex;justify-content:center;margin-top:17px}
+.again{border:1px solid #e6c17c;background:linear-gradient(135deg,#7f1428,#4b0918);color:#ffe3ad;border-radius:999px;padding:10px 25px;font:600 .95rem Vazirmatn,Tahoma,sans-serif;cursor:pointer;box-shadow:0 7px 20px #26030b66}
+.again:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.error{color:#ffd1c9;max-width:600px;line-height:1.9;display:none}
+.footer{color:#b98c65;font-size:.8rem;margin-top:8px}
+.stage.opening .fruit-button{animation:fruitBreak .8s ease forwards}
+@keyframes fruitBreak{0%{transform:scale(1);opacity:1}45%{transform:scale(1.08);filter:drop-shadow(0 0 35px #ffc65b)}100%{transform:scale(.7);opacity:0}}
+.stage.opening .crack{opacity:1;filter:drop-shadow(0 0 10px #ffd77e)}
+.stage.opening .fruit-half{opacity:1;transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .15s .05s}
+.stage.opening .fruit-half.left{transform:translate(-50%,-50%) scale(1.02)}
+
+.stage.revealed .fruit-button{display:none}
+.stage.revealed .fruit-half{opacity:1;transition:transform .5s ease}
+.stage.revealed .fruit-half.left{transform:translate(-50%,-50%) scale(1)}
+
+.stage.revealed .fortune{display:block;animation:cardReveal .7s .15s ease forwards}
+@keyframes cardReveal{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.stage.revealed .prompt{display:none}
+.stage.opening .seed{animation-duration:1.2s;opacity:1}
+@media(max-width:700px){
+ .page{padding-top:42px}.stage{min-height:min(590px,68vh)}
+ .fruit-button{width:min(320px,75vw)}
+ .fruit-half{width:30vw;height:42vw;top:43%}
+ .fruit-half{width:110vw;height:74vw;left:50%;top:50%}
+ .fortune{width:min(90%,650px);max-height:none;overflow:visible;top:50%;padding:24px 22px}
+ .poem{font-size:.98rem;line-height:1.9}.tabir{font-size:.9rem}
+ .corner{font-size:22px}.corner.left{left:22px}.corner.right{right:22px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="corner left">❁</div><div class="corner right">❁</div>
+<main class="page">
+  <h1>فال حافظ شب یلدا</h1>
+  <p class="subtitle">نیت کن و برای گرفتن فال، انار را باز کن</p>
+  <div class="rule"></div>
+  <section class="stage" id="stage">
+    <div class="seeds" id="seeds" aria-hidden="true"></div>
+    <div class="fruit-glow"></div>
+    <button class="fruit-button" id="openFruit" aria-label="باز کردن انار و گرفتن فال">
+      <span class="fruit-art">
+        <img src="./pomegranate.png" alt="انار سرخ شب یلدا">
+        <span class="crack"></span>
+      </span>
+    </button>
+    <img class="fruit-half left" src="./pomegranate_broken.png" alt="دو نیمه طبیعی انار بازشده" aria-hidden="true">
+    <article class="fortune" id="fortune" aria-live="polite">
+      <h2>فال شما</h2>
+      <div class="poem" id="poem"></div>
+      <div class="ornament">❧ ✦ ❧</div>
+      <div class="tabir-title">تعبیر فال</div>
+      <p class="tabir" id="tabir"></p>
+      <div class="actions"><button class="again" id="again">فال دوباره</button></div>
+    </article>
+    <p class="error" id="error"></p>
+  </section>
+  <p class="prompt" id="prompt">برای باز کردن انار کلیک کن</p>
+  <div class="footer">یلدایتان پر از عشق، امید و روشنایی</div>
+</main>
+<script>
+let fortunes = [], previous = -1, busy = false;
+
+function parseCSV(text) {
+  const rows=[]; let row=[], field="", quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i], n=text[i+1];
+    if(quoted){if(c==='"'&&n==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}
+    else if(c==='"')quoted=true;
+    else if(c===','){row.push(field);field=""}
+    else if(c==='\n'){row.push(field);rows.push(row);row=[];field=""}
+    else if(c!=='\r')field+=c;
+  }
+  if(field.length||row.length){row.push(field);rows.push(row)}
+  const headers=(rows.shift()||[]).map(v=>v.trim());
+  return rows.filter(r=>r.some(v=>v.trim())).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||""])));
+}
+function makeFloatingSeeds(){
+  const layer=document.getElementById("seeds");
+  for(let i=0;i<30;i++){
+    const seed=document.createElement("i");
+    seed.className="seed";
+    seed.style.left=(4+Math.random()*92)+"%";
+    seed.style.top=(8+Math.random()*84)+"%";
+    seed.style.setProperty("--s",(5+Math.random()*9)+"px");
+    seed.style.setProperty("--dur",(6+Math.random()*9)+"s");
+    seed.style.setProperty("--delay",(-Math.random()*12)+"s");
+    seed.style.setProperty("--dx",(-30+Math.random()*60)+"px");
+    layer.appendChild(seed);
+  }
+}
+async function loadFortunes(){
+  try{
+    const res=await fetch("./hafez_fortunes.csv");
+    if(!res.ok)throw new Error("فایل hafez_fortunes.csv پیدا نشد.");
+    fortunes=parseCSV(await res.text()).filter(f=>f.poem&&f.tabir);
+    if(!fortunes.length)throw new Error("هیچ فال معتبری در فایل CSV نیست.");
+  }catch(e){
+    const err=document.getElementById("error");err.style.display="block";
+    err.textContent="بارگذاری فال‌ها انجام نشد. مطمئن شو فایل CSV کنار index.html قرار دارد و سایت را با وب‌سرور اجرا می‌کنی. "+e.message;
+    document.getElementById("openFruit").disabled=true;
+  }
+}
+function chooseFortune(){
+  let i;do{i=Math.floor(Math.random()*fortunes.length)}while(fortunes.length>1&&i===previous);
+  previous=i;return fortunes[i];
+}
+document.getElementById("openFruit").addEventListener("click",()=>{
+  if(busy||!fortunes.length)return;
+  busy=true;
+  const stage=document.getElementById("stage");
+  document.getElementById("prompt").textContent="";
+  stage.classList.add("opening");
+  setTimeout(()=>{
+    const f=chooseFortune();
+    document.getElementById("poem").textContent=f.poem;
+    document.getElementById("tabir").textContent=f.tabir;
+    stage.classList.remove("opening");
+    stage.classList.add("revealed");
+    busy=false;
+  },850);
+});
+document.getElementById("again").addEventListener("click",()=>{
+  const stage=document.getElementById("stage");
+  stage.classList.remove("revealed","opening");
+  document.getElementById("prompt").textContent="برای باز کردن انار کلیک کن";
+  document.getElementById("poem").textContent="";
+  document.getElementById("tabir").textContent="";
+  busy=false;
+});
+makeFloatingSeeds();
+loadFortunes();
+</script>
+</body>
+</html>
